@@ -1,0 +1,21 @@
+{
+  "total": {
+    "lines": {
+      "covered": 836,
+      "total": 1243,
+      "pct": 67.26
+    }
+  },
+  "scopes": {
+    "typescript": {
+      "covered": 182,
+      "total": 480,
+      "pct": 37.92
+    },
+    "python": {
+      "covered": 654,
+      "total": 763,
+      "pct": 85.71
+    }
+  }
+}
