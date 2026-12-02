@@ -1,0 +1,29 @@
+{
+    "name": "@nova/nga-imagery-reader",
+    "version": "0.1.0",
+    "private": true,
+    "license": "UNLICENSED",
+    "files": [
+        "dist",
+        "README.md",
+        "tests/python",
+        "tests/fixtures",
+        "examples/data",
+        "scripts/test-python.py",
+        "docs"
+    ],
+    "type": "module",
+    "scripts": {
+        "build": "tsc -p tsconfig.json && node scripts/build.ts",
+        "test": "npm run build && node --test tests/unit/*.test.ts",
+        "test:python": "python3 scripts/test-python.py",
+        "prepack": "npm run build"
+    },
+    "devDependencies": {
+        "@nova/plugin-sdk": "file:vendor/nova-plugin-sdk-0.1.0.tgz",
+        "typescript": "6.0.3"
+    },
+    "engines": {
+        "node": ">=22.18"
+    }
+}

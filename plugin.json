@@ -1,0 +1,12 @@
+{
+    "apiVersion": 1,
+    "id": "nova.nga-imagery-reader",
+    "name": "NGA Imagery Reader",
+    "main": "index.js",
+    "extensions": ["cphd", "crsd", "sicd", "sidd", "nitf", "ntf"],
+    "imageTab": "NGA Imagery",
+    "parameters": {
+        "python": "auto",
+        "managedDependencies": true
+    }
+}
