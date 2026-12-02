@@ -1,0 +1,2 @@
+# Test tooling only; not installed with the plugin.
+coverage>=7.10,<8

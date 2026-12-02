@@ -11,3 +11,8 @@ __pycache__/
 .nova-host/
 playwright-report/
 test-results/
+
+# Local coverage reports and subprocess data
+/coverage/
+.coverage*
+!.coveragerc

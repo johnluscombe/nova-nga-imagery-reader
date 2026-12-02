@@ -1,0 +1,11 @@
+{
+    "all": true,
+    "src": ["dist"],
+    "extension": [".js", ".ts"],
+    "include": ["src/**/*.ts", "dist/**/*.js"],
+    "exclude": ["node_modules/**", "tests/**", "**/*.d.ts"],
+    "exclude-after-remap": true,
+    "reporter": ["text-summary", "html", "lcovonly", "json", "json-summary"],
+    "reports-dir": "coverage/typescript",
+    "temp-directory": "coverage/typescript/raw"
+}

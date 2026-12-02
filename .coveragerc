@@ -1,0 +1,29 @@
+[run]
+branch = true
+parallel = true
+relative_files = true
+source = backend, dist/backend
+omit =
+    tests/*
+    scripts/*
+    node_modules/*
+    .nova-host/*
+data_file = coverage/python/.coverage
+
+[paths]
+source =
+    backend
+    dist/backend
+
+[report]
+include_namespace_packages = true
+omit = dist/*
+
+[html]
+directory = coverage/python
+
+[json]
+output = coverage/python/coverage.json
+
+[xml]
+output = coverage/python/coverage.xml
