@@ -1,39 +1,49 @@
 name: Reader tests
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
+    actions: read
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - run: npm ci
-      - run: npm test
-      - uses: actions/checkout@v6
-        with:
-          repository: johnluscombe/nova
-          path: host-nova
-          persist-credentials: false
-      - run: python -m pip install -r requirements.txt
-      - run: python scripts/test-python.py
-        env:
-          NOVA_SCIENTIFIC_TOOLKIT: ${{ github.workspace }}/host-nova/src-electron/electron-assets/scientific/backend
-      - run: npm pack
-      - uses: actions/upload-artifact@v7
-        with:
-          name: nga-imagery-reader
-          path: '*.tgz'
+    test:
+        runs-on: macos-latest
+        timeout-minutes: 25
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: 24
+                  cache: npm
+            - uses: actions/setup-python@v6
+              with:
+                  python-version: "3.12"
+            - run: npm ci
+            - run: npm test
+            - name: Download Nova GUI test host
+              run: npm run test:host
+              env:
+                  GH_TOKEN: ${{ secrets.NOVA_GUI_TOKEN || github.token }}
+            - run: python -m pip install -r requirements.txt
+            - run: python scripts/test-python.py
+              env:
+                  NOVA_SCIENTIFIC_TOOLKIT: ${{ github.workspace }}/.nova-host/scientific/backend
+            - name: Test plugin in Nova GUI
+              run: npm run test:e2e
+              env:
+                  NOVA_TEST_PYTHON: python3
+            - uses: actions/upload-artifact@v6
+              if: failure()
+              with:
+                  name: playwright-results
+                  path: test-results/
+            - run: npm pack
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: nga-imagery-reader
+                  path: "*.tgz"

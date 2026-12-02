@@ -17,11 +17,15 @@
         "build": "tsc -p tsconfig.json && node scripts/build.ts",
         "test": "npm run build && node --test tests/unit/*.test.ts",
         "test:python": "python3 scripts/test-python.py",
-        "prepack": "npm run build"
+        "prepack": "npm run build",
+        "test:host": "node scripts/prepare-test-host.ts",
+        "test:e2e": "npm run build && playwright test --project=plugin-e2e"
     },
     "devDependencies": {
         "@nova/plugin-sdk": "file:vendor/nova-plugin-sdk-0.1.0.tgz",
-        "typescript": "6.0.3"
+        "typescript": "6.0.3",
+        "@playwright/test": "1.64.1",
+        "electron": "45.2.1"
     },
     "engines": {
         "node": ">=22.18"

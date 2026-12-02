@@ -6,3 +6,8 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+
+# Downloaded Nova GUI and Playwright artifacts
+.nova-host/
+playwright-report/
+test-results/
