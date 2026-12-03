@@ -5,99 +5,77 @@
 [![CI](https://github.com/johnluscombe/nova-nga-imagery-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/johnluscombe/nova-nga-imagery-reader/actions/workflows/ci.yml)
 [![Coverage](/../coverage/coverage.svg)](/../coverage/coverage-summary.json)
 
-An independently installed Nova reader plugin for SICD, SIDD, CPHD, and CRSD.
-The plugin ID is `nova.nga-imagery-reader`; each opened product advertises its
-`productType` so other plugins can distinguish the four families.
+**Open NGA radar products. Explore the source data.**
 
-The plugin owns format detection, decoding, metadata interpretation, coordinate
-axes, channel selection, calibration interpretation, and native crop adapters.
-It uses Nova's injected scientific toolkit for common previews, statistics,
-histograms, pixel inspection, slices, regions, and exports. Product formation
-belongs to the separate SAR Processing plugin.
+Read **SICD, SIDD, CPHD, and CRSD** in [Nova](https://github.com/johnluscombe/nova),
+with format-aware metadata, channel selection, and scientific analysis in the
+same workspace. Image formation is provided separately by
+[SAR Processing](https://github.com/johnluscombe/nova-sar-processing).
 
-## Build and install
+![Product opened in Nova with scientific image tools](docs/images/reader.png)
 
-Use Node 24 or newer and the adjacent `nova-plugin-sdk` checkout. The SDK archive
-is pinned to 0.1.0 until the first release; Nova's `npm run sdk:refresh` updates
-all sibling consumers.
+Synthetic SICD shown in Nova with axes, metadata, and percentile statistics.
+The scene is illustrative, not an acquired radar image.
+
+## What you can do
+
+- Inspect raw metadata, source pixels, and selected bands/channels.
+- Compare linked windows, plot slices, and summarize polygon regions with Nova's analysis tools.
+- Adjust scaling and palettes, then export display images or numerical data.
+
+| Product  | What you can explore                                                                                |
+| -------- | --------------------------------------------------------------------------------------------------- |
+| **SICD** | Complex SAR imagery, physical axes where available, and supported radiometric calibration metadata. |
+| **SIDD** | Detected imagery with its product metadata and supported coordinates.                               |
+| **CPHD** | Phase-history channels, FX/TOA axes, vector-axis choices, and common lossless signal codecs.        |
+| **CRSD** | Received-signal channels and their supported timing and frequency context.                          |
+
+## Add it to Nova
+
+1. Obtain the built plugin directory (`dist/` when building from source).
+2. In Nova, open **Home → Settings → Plugins → Open Plugins Folder**.
+3. Copy the **entire directory** into its own subdirectory there, then restart Nova.
+4. Use **Add Image** or drag a supported product into the workspace.
+
+Nova manages the Python interpreter and this plugin's dependencies. The first
+use may require network access to prepare them; users do not need to configure
+a Python virtual environment. Advanced interpreter overrides are described in
+the [development guide](docs/development.md).
+
+If your Nova distribution already includes the NGA reader, no extra reader
+installation is needed. Install only one copy of this plugin.
+
+## Scope
+
+This is a reader and analysis integration, not a claim of complete NGA
+specification conformance. Codec, PVP, coordinate, and product-variant limits
+are documented in the [CPHD support audit](docs/cphd-support-audit.md).
+[Examples](examples/data/README.md) cover tested variations; synthetic fixtures
+do not establish interoperability with every producer.
+
+## Build and try locally
+
+Use Node.js 24 or newer:
 
 ```sh
 npm ci
-npm test
+npm run build
 ```
 
-Copy the entire `dist` directory into a `nga-imagery-reader` directory inside
-Nova's user plugin directory, then restart Nova. Nova's plugin documentation
-lists the platform-specific user plugin directory. For development, set
-`NOVA_DEV_PLUGINS_DIRECTORY` to the absolute path to `dist` when launching Nova.
-Use a Nova build containing the injected `scientific.backendDirectory` service.
-
-The default `parameters.python: "auto"` uses Nova's Python service, which installs
-this plugin's `requirements.txt` into its managed environment. To use an existing
-virtual environment, set `parameters.python` in the installed `plugin.json` to
-its Python executable. Set `managedDependencies` to `false` only when you manage
-that interpreter's dependencies yourself:
+Then, from a matching Nova checkout:
 
 ```sh
-/path/to/venv/bin/python -m pip install -r requirements.txt
+NOVA_DEV_PLUGINS_DIRECTORY=../nova-nga-imagery-reader/dist npm run dev
 ```
 
-Install this reader before using SAR Processing's Form SICD or Create SIDD.
-Nova itself continues to bundle Capella, NISAR, UAVSAR, Raster, SVG, and Video.
-Old unreleased workspaces referring to individual `nova.sicd`, `nova.sidd`,
-`nova.cphd`, or `nova.crsd` plugins should have their images added again.
+Restart Nova after rebuilding a plugin. The vendored SDK archive allows a
+standalone build without an adjacent SDK checkout.
 
-## Tests and examples
+## Learn more
 
-```sh
-npm test
-NOVA_SCIENTIFIC_TOOLKIT=/path/to/nova/src-electron/electron-assets/scientific/backend \
-  /path/to/venv/bin/python scripts/test-python.py
-```
+- [Development, testing, coverage, and screenshot regeneration](docs/development.md)
+- [Synthetic example products](examples/data/README.md)
+- [Nova plugin documentation](https://github.com/johnluscombe/nova/blob/main/docs/image-plugins.md)
 
-Python suites exercise the extracted readers against Nova's generic toolkit.
-[Examples](examples/data/README.md) include version, channel, compression,
-domain, and collection variations. The [CPHD support audit](docs/cphd-support-audit.md)
-describes tested coverage and remaining limitations; fixtures do not establish
-complete specification compliance or real-producer interoperability.
-
-This repository has no publishing configuration or remote configured yet.
-
-## GUI tests
-
-Product-specific Playwright tests live in `tests/e2e`. Download the Nova GUI
-host with `npm run test:host`, then run `npm run test:e2e`. Set
-`NOVA_TEST_PYTHON` to an interpreter with this plugin's requirements installed.
-The download uses authenticated `gh` access to `johnluscombe/nova` Actions
-artifacts; CI uses `NOVA_GUI_TOKEN` when cross-repository access is private.
-Pin a build with `NOVA_GUI_RUN_ID`.
-
-For local development, run `npm run test:host:pack` in Nova, then
-`NOVA_TEST_HOST=../nova npm run test:host` here. See Nova's
-[plugin testing guide](https://github.com/johnluscombe/nova/blob/main/docs/plugin-testing.md)
-for setup, dependencies, and host version details.
-
-## Coverage
-
-Run `npm run test:coverage` for HTML, JSON, and LCOV reports under `coverage/`.
-Open `coverage/index.html` for the report links and repository line percentage.
-CI uploads a `repository-coverage` artifact and publishes the README badge from
-successful `main` builds. Pull requests report coverage without publishing badges.
-The first successful CI run creates the `coverage` branch. The badge is a repository-hosted SVG with a relative branch link, so it works
-with private repositories and forks without a public badge service.
-
-Install `requirements-dev.txt` into the same Python interpreter used by the
-tests, then set `NOVA_TEST_PYTHON` to that interpreter when needed. The command
-runs the existing Node tests and Python integration suites, collecting Python
-subprocesses through an opt-in startup hook. It does not modify your interpreter
-or the normal test commands. Plugin requirements must also be installed.
-
-The badge combines covered/total TypeScript and Python lines, not an average of
-percentages. TypeScript uses c8/Istanbul with compiler source maps; Python uses
-coverage.py with source and packaged backend paths merged. Untested source files
-are included. Dependencies, the Nova toolkit, tests, and generated copies are
-excluded. `coverage/repository-summary.json` records each language's counts.
-
-For readers, download the GUI toolkit with `npm run test:host` first or set
-`NOVA_SCIENTIFIC_TOOLKIT` to a local Nova scientific/backend directory. Playwright
-still runs separately; its GUI execution is not included in this coverage number.
+The coverage badge reports this repository's TypeScript and Python test coverage;
+it does not measure format completeness or include Playwright GUI execution.

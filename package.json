@@ -20,7 +20,8 @@
         "prepack": "npm run build",
         "test:host": "node scripts/prepare-test-host.ts",
         "test:e2e": "npm run build && playwright test --project=plugin-e2e",
-        "test:coverage": "node --test tests/coverage/publish.test.ts && node scripts/run-coverage.ts"
+        "test:coverage": "node --test tests/coverage/publish.test.ts && node scripts/run-coverage.ts",
+        "docs:screenshots": "npm run build && playwright test --config playwright.docs.config.ts"
     },
     "devDependencies": {
         "@nova/plugin-sdk": "file:vendor/nova-plugin-sdk-0.1.0.tgz",
