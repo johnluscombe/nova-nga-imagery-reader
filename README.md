@@ -2,6 +2,7 @@
 
 # NGA Imagery Reader
 
+[![CI](https://github.com/johnluscombe/nova-nga-imagery-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/johnluscombe/nova-nga-imagery-reader/actions/workflows/ci.yml)
 [![Coverage](/../coverage/coverage.svg)](/../coverage/coverage-summary.json)
 
 An independently installed Nova reader plugin for SICD, SIDD, CPHD, and CRSD.
