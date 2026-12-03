@@ -1,6 +1,6 @@
 import path from "node:path";
 import { test, expect } from "../support/fixtures";
-import { createScenario, chooseFile, clickRibbon } from "../support/helpers";
+import { createWorkspace, chooseFile, clickRibbon } from "../support/helpers";
 
 // Fixed source coordinates distinguish decoded samples from display intensities.
 const cases: [string, string, number][] = [
@@ -47,7 +47,7 @@ for (const [family, name, expected] of cases) {
         profile
     }) => {
         const page = await application.firstWindow();
-        await createScenario(application, page, profile);
+        await createWorkspace(application, page, profile);
         const source = path.resolve("examples/data", family, name);
 
         // Import through discovery, including ambiguous NITF files containing both XML types.

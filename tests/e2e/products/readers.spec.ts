@@ -1,7 +1,7 @@
 import {
     clickRibbon,
     selectRibbonFor,
-    createScenario,
+    createWorkspace,
     chooseFile
 } from "../support/helpers";
 import { test, expect, python } from "../support/fixtures";
@@ -45,7 +45,7 @@ fixtures.SiddReaderTests().fixture(pathlib.Path(sys.argv[2]), np.arange(32, dtyp
     ]);
 
     const page = await application.firstWindow();
-    const scenario = await createScenario(application, page, profile);
+    const workspace = await createWorkspace(application, page, profile);
 
     await chooseFile(application, file);
     await clickRibbon(page, "Add Image");
@@ -154,7 +154,7 @@ fixtures.SiddReaderTests().fixture(pathlib.Path(sys.argv[2]), np.arange(32, dtyp
     ).toBeVisible();
     // Reopen from disk to verify persistence beyond the current widget state.
     await clickRibbon(page, "Close");
-    await chooseFile(application, scenario);
+    await chooseFile(application, workspace);
     await clickRibbon(page, "Open");
     await expectScientific(
         source.getByRole("img", { name: "derived.sidd", exact: true })
@@ -197,7 +197,7 @@ fixtures.SicdPreviewTests().fixture(pathlib.Path(sys.argv[2]),data)`,
     ]);
 
     const page = await application.firstWindow();
-    const scenario = await createScenario(application, page, profile);
+    const workspace = await createWorkspace(application, page, profile);
 
     await chooseFile(application, file);
     await clickRibbon(page, "Add Image");
@@ -250,7 +250,7 @@ fixtures.SicdPreviewTests().fixture(pathlib.Path(sys.argv[2]),data)`,
     await expectScientific(median).toHaveText("3");
     // Reopen from disk to verify persistence beyond the current widget state.
     await clickRibbon(page, "Close");
-    await chooseFile(application, scenario);
+    await chooseFile(application, workspace);
     await clickRibbon(page, "Open");
     await expectScientific(median).toHaveText("3");
     await expectScientific(
@@ -283,7 +283,7 @@ test("cropping a SICD preserves a scientific source product and restores it", as
     );
 
     const page = await application.firstWindow();
-    const scenario = await createScenario(application, page, profile);
+    const workspace = await createWorkspace(application, page, profile);
 
     await chooseFile(application, path.join(profile, "source.sicd"));
     await clickRibbon(page, "Add Image");
@@ -331,7 +331,7 @@ test("cropping a SICD preserves a scientific source product and restores it", as
 
     // Reopen from disk to verify persistence beyond the current widget state.
     await clickRibbon(page, "Close");
-    await chooseFile(application, scenario);
+    await chooseFile(application, workspace);
     await clickRibbon(page, "Open");
 
     await expect(cropped.getByRole("img")).toBeVisible({ timeout: 60_000 });
@@ -364,7 +364,7 @@ module['CrsdReaderTests'].fixture(pathlib.Path(sys.argv[2]), (np.arange(32).resh
     ]);
 
     const page = await application.firstWindow();
-    const scenario = await createScenario(application, page, profile);
+    const workspace = await createWorkspace(application, page, profile);
 
     await chooseFile(application, file);
     await clickRibbon(page, "Add Image");
@@ -446,7 +446,7 @@ module['CrsdReaderTests'].fixture(pathlib.Path(sys.argv[2]), (np.arange(32).resh
 
     // Reopen from disk to verify persistence beyond the current widget state.
     await clickRibbon(page, "Close");
-    await chooseFile(application, scenario);
+    await chooseFile(application, workspace);
     await clickRibbon(page, "Open");
 
     await expect(source.getByRole("img")).toBeVisible();

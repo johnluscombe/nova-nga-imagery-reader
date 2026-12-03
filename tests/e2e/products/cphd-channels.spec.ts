@@ -1,5 +1,5 @@
 import { test, expect } from "../support/fixtures";
-import { createScenario, chooseFile, clickRibbon } from "../support/helpers";
+import { createWorkspace, chooseFile, clickRibbon } from "../support/helpers";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { existsSync } from "node:fs";
@@ -17,7 +17,7 @@ const python =
     (existsSync(configured) ? configured : "python3");
 
 for (const compressed of [false, true]) {
-    test(`${compressed ? "Compressed" : "Uncompressed"} CPHD channel choices update metadata and source values and survive scenario restoration`, async ({
+    test(`${compressed ? "Compressed" : "Uncompressed"} CPHD channel choices update metadata and source values and survive workspace restoration`, async ({
         application,
         profile
     }) => {
@@ -41,7 +41,7 @@ fixture['CphdReaderTests'].${compressed ? "compressed_fixture" : "fixture"}(path
         ]);
 
         const page = await application.firstWindow();
-        const scenario = await createScenario(application, page, profile);
+        const workspace = await createWorkspace(application, page, profile);
         await chooseFile(application, source);
         await clickRibbon(page, "Add Image");
 
@@ -79,9 +79,9 @@ fixture['CphdReaderTests'].${compressed ? "compressed_fixture" : "fixture"}(path
             statistics.getByText("50", { exact: true }).first()
         ).toBeVisible({ timeout: 30000 });
 
-        // Persist channel two, then reopen the original container through the scenario.
+        // Persist channel two, then reopen the original container through the workspace.
         await clickRibbon(page, "Close");
-        await chooseFile(application, scenario);
+        await chooseFile(application, workspace);
         await clickRibbon(page, "Open");
         await expect(
             widget.getByRole("img", { name: "channels.cphd", exact: true })
@@ -108,7 +108,7 @@ for (const version of ["0.3.0", "1.0.0", "1.0.1", "1.1.0"]) {
         profile
     }) => {
         const page = await application.firstWindow();
-        await createScenario(application, page, profile);
+        await createWorkspace(application, page, profile);
 
         // Exercise the committed versioned example through discovery and decoding.
         const name = `synthetic-v${version}.cphd`;
@@ -160,7 +160,7 @@ for (const domain of ["FX", "TOA"]) {
             profile
         }) => {
             const page = await application.firstWindow();
-            await createScenario(application, page, profile);
+            await createWorkspace(application, page, profile);
 
             const name = `synthetic-${domain.toLowerCase()}-${collection.toLowerCase()}.cphd`;
             await chooseFile(
@@ -253,7 +253,7 @@ test("axis menus update existing slices and persist independent coordinate selec
 }) => {
     test.setTimeout(90000);
     const page = await application.firstWindow();
-    const scenario = await createScenario(application, page, profile);
+    const workspace = await createWorkspace(application, page, profile);
     const name = "synthetic-toa-bistatic.cphd";
     await chooseFile(application, path.resolve("examples/data/cphd", name));
     await clickRibbon(page, "Add Image");
@@ -378,7 +378,7 @@ test("axis menus update existing slices and persist independent coordinate selec
 
     // Persist only stable choice identifiers; the decoder recreates coordinate tables.
     await clickRibbon(page, "Close");
-    await chooseFile(application, scenario);
+    await chooseFile(application, workspace);
     await clickRibbon(page, "Open");
     await expect(source.getByRole("img", { name, exact: true })).toBeVisible({
         timeout: 30000

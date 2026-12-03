@@ -43,7 +43,7 @@ that interpreter's dependencies yourself:
 
 Install this reader before using SAR Processing's Form SICD or Create SIDD.
 Nova itself continues to bundle Capella, NISAR, UAVSAR, Raster, SVG, and Video.
-Old unreleased scenarios referring to individual `nova.sicd`, `nova.sidd`,
+Old unreleased workspaces referring to individual `nova.sicd`, `nova.sidd`,
 `nova.cphd`, or `nova.crsd` plugins should have their images added again.
 
 ## Tests and examples
