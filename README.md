@@ -73,6 +73,7 @@ standalone build without an adjacent SDK checkout.
 
 ## Learn more
 
+- [Developer format guides: file structures and reader parsing](docs/formats/README.md)
 - [Development, testing, coverage, and screenshot regeneration](docs/development.md)
 - [Synthetic example products](examples/data/README.md)
 - [Nova plugin documentation](https://github.com/johnluscombe/nova/blob/main/docs/image-plugins.md)

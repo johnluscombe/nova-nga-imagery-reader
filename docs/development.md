@@ -1,5 +1,9 @@
 # Development and testing
 
+For file structures, field meanings, reader call paths, source selection, and
+numerical interpretation, start with the [developer format guides](formats/README.md).
+This page covers building and running the tests.
+
 ## Build and install
 
 Use Node 24 or newer. A sibling SDK checkout is not required. The SDK archive
